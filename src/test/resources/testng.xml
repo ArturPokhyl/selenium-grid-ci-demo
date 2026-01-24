@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Saucedemo Test Suite" parallel="tests" thread-count="1" verbose="1">
+
+    <!-- REQUIRED: Режим запуска - local или remote -->
+    <parameter name="run.mode" value="remote"/>
+    <parameter name="browser" value="chrome"/>
+
+    <test name="Cart Tests" preserve-order="true">
+        <classes>
+            <class name="tests.CartTest"/>
+        </classes>
+    </test>
+
+</suite>
+

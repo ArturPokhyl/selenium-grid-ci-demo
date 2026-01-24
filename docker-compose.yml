@@ -1,0 +1,59 @@
+services:
+  # --- GIT SERVER ---
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    environment:
+      - GITEA__webhook__ALLOWED_HOST_LIST=* # Разрешаем вебхуки везде сразу
+      - USER_UID=1000
+      - USER_GID=1000
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    volumes:
+      - gitea_data:/data
+    networks:
+      - qa_network
+
+  # --- JENKINS MASTER ---
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins-master
+    ports:
+      - "8080:8080"
+      - "50000:50000" # Порт для связи с агентом
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    networks:
+      - qa_network
+
+  # --- SELENIUM HUB ---
+  selenium-hub:
+    image: selenium/hub:latest
+    container_name: selenium-hub
+    ports:
+      - "4444:4444"
+    environment:
+      - SE_OTEL_TRACING_ENABLED=false
+    networks:
+      - qa_network
+
+  # --- CHROME NODE (Твой образ из Docker Hub) ---
+  node-chrome:
+    image: arturpo/node-chrome:latest
+    depends_on:
+      - selenium-hub
+    environment:
+      - SE_EVENT_BUS_HOST=selenium-hub
+      - SE_EVENT_BUS_PUBLISH_PORT=4442
+      - SE_EVENT_BUS_SUBSCRIBE_PORT=4443
+    networks:
+      - qa_network
+
+networks:
+  qa_network:
+    driver: bridge
+
+volumes:
+  gitea_data:
+  jenkins_home:
