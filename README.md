@@ -148,7 +148,7 @@ pdp/
 ### 4. **Chrome Node** (Custom Image)
 
 - **Image**: `arturpo/node-chrome:latest`
-- **Docker Hub**: https://hub.docker.com/repository/docker/arturpo/node-chrome
+- **Docker Hub**: https://hub.docker.com/r/arturpo/node-chrome
 - **Особенность**: Кастомный профиль Chrome с предзагруженными данными
 - **Профиль содержит**:
   - Сохраненные cookies для https://www.saucedemo.com/
