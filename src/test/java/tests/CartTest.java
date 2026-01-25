@@ -27,6 +27,7 @@ public class CartTest extends TestBase
 				.open()
 				.login(USERNAME, PASSWORD)
 				.goToCart();
+
 		// 2. Проверяем название товара в корзине
 		String actualItemName = cartPage.getItemName();
 		log.info("Название товара в корзине: " + actualItemName);
